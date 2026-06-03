@@ -1,0 +1,401 @@
+/* ==========================================================================
+   CSS Root Variables & Design System (Mobile First Base)
+   ========================================================================== */
+
+:root {
+    /* Base size defaults to mobile. Modified via media queries later. */
+    --base-font-size: 14px;
+    --font-family: 'Roboto', sans-serif;
+
+    /* Theme Colors - Light Mode (Default) */
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+
+    /* Brand Colors */
+    --color-gold-main: #d4af37;
+    --color-gold-side: #e5c158;
+    --color-red-accent: #8b0000;
+
+    /* Spacing System */
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+}
+
+/* ==========================================================================
+   Reset & Global Styles
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--base-font-size);
+    font-family: var(--font-family);
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--space-md);
+}
+
+p {
+    margin-bottom: var(--space-md);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================================================
+   Background Animation
+   ========================================================================== */
+
+.bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background-color: var(--bg-color);
+}
+
+.bg-animation::before,
+.bg-animation::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    will-change: transform;
+}
+
+.bg-animation::before {
+    background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, transparent 40%);
+    animation: rotate 60s linear infinite;
+}
+
+.bg-animation::after {
+    background: radial-gradient(circle at center, rgba(139, 0, 0, 0.06) 0%, transparent 35%),
+        radial-gradient(circle at 60% 40%, rgba(229, 193, 88, 0.04) 0%, transparent 40%);
+    animation: rotate 90s linear infinite reverse;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.1);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+/* ==========================================================================
+   Hero Section Base Styles (Mobile First)
+   ========================================================================== */
+
+.hero {
+    display: flex;
+    flex-direction: column-reverse;
+    /* Stack with text on bottom on mobile */
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xl);
+    min-height: 80vh;
+}
+
+.hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--space-sm);
+
+    /* Shiny Gold Gradient Text */
+    background: linear-gradient(to right, var(--color-gold-main) 0%, #fffde7 20%, var(--color-gold-side) 40%, var(--color-gold-main) 100%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: goldShine 6s linear infinite;
+    text-shadow: 0px 4px 15px rgba(212, 175, 55, 0.2);
+}
+
+@keyframes goldShine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 0;
+
+    /* White text with red and gold shining across */
+    background: linear-gradient(110deg, #ffffff 40%, var(--color-red-accent) 48%, var(--color-gold-main) 50%, var(--color-red-accent) 52%, #ffffff 60%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    /* Warning browser before animation */
+    will-change: background-position;
+
+    /* Shimmering animation */
+    animation: shineText 5s linear infinite;
+}
+
+@keyframes shineText {
+    0% {
+        background-position: 200% center;
+    }
+
+    100% {
+        background-position: -200% center;
+    }
+}
+
+.divider {
+    /* Inherit the fading color from the subtitle */
+    color: inherit;
+    margin: 0 var(--space-sm);
+}
+
+.hero-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 250px;
+    height: 250px;
+    flex-shrink: 0;
+}
+
+/* Container to center all sun elements behind the photo */
+.sun-flames-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 170%;
+    /* Extends well past the image to show long needles */
+    height: 170%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Layer 1: The core glowing body of the sun */
+.sun-flames-base {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, var(--color-gold-main) 30%, var(--color-red-accent) 45%, transparent 60%);
+    border-radius: 50%;
+    filter: blur(12px);
+    will-change: transform, opacity;
+    animation: sunPulse 3s ease-in-out infinite alternate;
+}
+
+/* Layer 2: Long, sharp needle flakes (solar flares) */
+.sun-flames-flakes-1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+
+    /* Conic gradient creates the distinct "needle" rays in red and gold of different sizes */
+    background: repeating-conic-gradient(from 0deg,
+            var(--color-gold-main) 0deg 2deg,
+            transparent 2deg 15deg,
+            var(--color-red-accent) 15deg 18deg,
+            transparent 18deg 32deg,
+            var(--color-gold-side) 32deg 33deg,
+            transparent 33deg 50deg);
+
+    /* Radial mask cuts the inner solid area and fades the tips outward */
+    -webkit-mask-image: radial-gradient(circle, transparent 35%, black 40%, transparent 70%);
+    mask-image: radial-gradient(circle, transparent 35%, black 40%, transparent 70%);
+
+    will-change: transform;
+    animation: rotateFlakes 30s linear infinite;
+}
+
+/* Layer 3: Shorter, denser needle flakes rotating in the opposite direction */
+.sun-flames-flakes-2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+
+    background: repeating-conic-gradient(from 15deg,
+            var(--color-red-accent) 0deg 1.5deg,
+            transparent 1.5deg 9deg,
+            var(--color-gold-main) 9deg 12deg,
+            transparent 12deg 22deg);
+
+    -webkit-mask-image: radial-gradient(circle, transparent 38%, black 42%, transparent 60%);
+    mask-image: radial-gradient(circle, transparent 38%, black 42%, transparent 60%);
+
+    will-change: transform;
+    animation: rotateFlakes 20s linear infinite reverse;
+}
+
+@keyframes rotateFlakes {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sunPulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+.hero-image-placeholder {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: var(--bg-color);
+    border: 3px solid var(--color-gold-main);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5), 0 10px 30px rgba(139, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.hero-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    content-visibility: auto;
+    /* Fast load optimization */
+}
+
+
+/* ==========================================================================
+   Consolidated Media Queries (Strict Constraint)
+   ========================================================================== */
+
+/* Dark Theme Overrides */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #0a0a0a;
+        --text-color: #f5f5f5;
+        --color-gold-main: #ffd700;
+        --color-gold-side: #d4af37;
+        --color-red-accent: #a50000;
+    }
+}
+
+/* Tablet Screens & Up (min-width: 768px) */
+@media screen and (min-width: 768px) {
+    :root {
+        --base-font-size: 15px;
+    }
+
+    .hero {
+        flex-direction: row;
+        /* Text on left, image on right */
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .hero-content {
+        text-align: left;
+    }
+
+    .hero-title {
+        font-size: 2.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.5rem;
+    }
+
+    .hero-image-wrapper {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+/* Laptop Screens & Up (min-width: 1024px) */
+@media screen and (min-width: 1024px) {
+    :root {
+        --base-font-size: 16px;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.8rem;
+    }
+
+    .hero-image-wrapper {
+        width: 350px;
+        height: 350px;
+    }
+}
